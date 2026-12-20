@@ -13,6 +13,7 @@ import { site } from "@/lib/site";
 import { WindowDiagram } from "@/components/window-diagram";
 import { pageRobots } from "@/lib/indexing";
 import { PublicContactText } from "@/components/public-contact-text";
+import { guidePublicationDate } from "@/lib/article-provenance";
 export const dynamicParams = false;
 export function generateStaticParams() {
   return pages.map((p) => ({ slug: p.path.split("/").filter(Boolean) }));
@@ -43,6 +44,7 @@ export default async function Content({ params }: Props) {
   const path = "/" + slug.join("/") + "/";
   const p = pageByPath.get(path);
   if (!p) notFound();
+  const publicationDate = !p.review ? guidePublicationDate(path) : undefined;
   const crumbs = breadcrumbs(path);
   const video = videoItems.find((v) => v.path === path);
   const isWindow = p.kind === "product" && p.parent === "/windows/";
@@ -82,6 +84,36 @@ export default async function Content({ params }: Props) {
       })),
     },
   ];
+  if (publicationDate)
+    graph.push({
+      "@type": "Article",
+      "@id": site.url + path + "#article",
+      headline: p.title,
+      description: p.description,
+      mainEntityOfPage: { "@id": site.url + path + "#webpage" },
+      author: { "@id": site.url + "/#organization" },
+      publisher: { "@id": site.url + "/#organization" },
+      datePublished: publicationDate,
+      dateModified: publicationDate,
+      inLanguage: "en-CA",
+      ...(p.image ? { image: site.url + "/media/" + p.image + ".webp" } : {}),
+    });
+  if (path === "/catalog/doors-catalog/") {
+    const designDirections = p.sections
+      .filter((section) => ["Steel door design directions", "Fiberglass door design directions"].includes(section.title))
+      .flatMap((section) => section.links ?? []);
+    if (designDirections.length) graph.push({
+      "@type": "ItemList",
+      "@id": site.url + path + "#design-directions",
+      name: "Entry door design directions",
+      itemListElement: designDirections.map((item, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: item.label,
+        url: site.url + item.href,
+      })),
+    });
+  }
   if (p.faq?.length)
     graph.push({
       "@type": "FAQPage",
@@ -144,6 +176,7 @@ export default async function Content({ params }: Props) {
             <p className="eyebrow">{p.eyebrow}</p>
             <h1>{p.title}</h1>
             <p className="content-intro"><PublicContactText text={p.intro} /></p>
+            {publicationDate && <small>Factory Lane guide · Published <time dateTime={publicationDate}>September 7, 2026</time></small>}
             <Actions context={p.title} />
           </div>
           {p.image && (

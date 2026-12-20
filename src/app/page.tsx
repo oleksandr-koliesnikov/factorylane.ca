@@ -18,6 +18,8 @@ const structuredData = {
       url: site.url,
       logo: site.url + "/media/logo-header.webp",
       areaServed: ["Toronto", "Greater Toronto Area"],
+      description: "Factory-direct windows and doors, showroom appointments and home estimates for Toronto and the Greater Toronto Area.",
+      email: "info@factorylane.ca",
     },
     {
       "@type": "WebSite",

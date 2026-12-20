@@ -26,6 +26,9 @@ export const resourcePages: ContentPage[] = [
         ],
         links: [
           { label: "Window comparisons", href: "/compare/" },
+          { label: "Compare window frame materials", href: "/windows/materials/" },
+          { label: "Explore window glass options", href: "/windows/glass/" },
+          { label: "Review door manufacturer collections", href: "/doors/brands/" },
           { label: "Door design options", href: "/catalog/doors-catalog/" },
         ],
       },
