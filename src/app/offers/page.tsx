@@ -4,11 +4,12 @@ import Link from "@/components/site-link";
 import { Actions } from "@/components/common";
 import { Icon } from "@/components/icons";
 import { campaign } from "@/lib/site";
+const offerDescription = "Buy three or more windows and get single roll blinds free from Factory Lane. Ask about eligible blinds, gift quantities and inclusion in your free estimate.";
 export const metadata: Metadata = {
   title: "Free Single Roll Blinds Offer",
-  description: campaign.offer,
+  description: offerDescription,
   alternates: { canonical: "/offers/" },
-  ...socialMetadata("/offers/", "Free Single Roll Blinds Offer", campaign.offer),
+  ...socialMetadata("/offers/", "Free Single Roll Blinds Offer", offerDescription),
 };
 export default function Offers() {
   return (

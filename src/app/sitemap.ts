@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/offers/",
     "/estimate/",
     "/appointments/showroom/",
+    "/sitemap/",
     ...pages.filter((p) => !p.review).map((p) => p.path),
   ];
   return paths.map((path) => ({ url: site.url + path }));
